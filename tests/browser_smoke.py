@@ -67,7 +67,7 @@ try:
                     const separate=title.bottom<=local.top+1;
                     return Math.abs(local.right-hero.right)<2 &&
                         (innerWidth>=1000 ? sameRow : sameRow||separate) &&
-                        Math.abs(title.top-header.bottom-(innerWidth<=760?24:30))<=2 &&
+                        title.top>header.bottom &&
                         (separate||title.right<=local.left+1) &&
                         document.documentElement.scrollWidth<=innerWidth+1;
                 }'''), f'Hero alignment at {width}px, language {language}'
@@ -149,6 +149,7 @@ try:
         with page.expect_download() as download:
             page.locator('#download').click()
         assert download.value.suggested_filename == 'json-format.json'
+        assert json.loads(download.value.path().read_bytes()) == {'secret': 'keep-in-memory', 'value': 123}
         for width in [1440,1024,768,760,390,320]:
             page.set_viewport_size({'width':width,'height':850})
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Tool overflow at {width}'
@@ -326,6 +327,28 @@ try:
         page.wait_for_function("text => document.querySelector('.result')?.textContent === text",
                                arg='<a>\n    <b/>\n</a>')
         expect(page.locator('#status')).to_have_class('status success')
+        # Formatting must not change mixed content or xml:space-preserved text.
+        mixed_xml = '<p>Hello <b>world</b> !</p>'
+        page.locator('#field-input').fill(mixed_xml)
+        expect(page.locator('.result')).to_have_text(mixed_xml)
+        preserved_xml = '<a xml:space="preserve">  <b/>  </a>'
+        page.locator('#field-input').fill(preserved_xml)
+        page.wait_for_function("text => document.querySelector('.result')?.textContent === text", arg=preserved_xml)
+        page.locator('.back').click()
+        page.locator('[data-tool="xml-validate"]').click()
+        page.locator('#field-input').fill('<root><child/></root>')
+        page.locator('#run').click()
+        expect(page.locator('#status')).to_have_class('status success')
+        expect(page.locator('.result')).to_contain_text('"valid": true')
+        page.locator('#field-input').fill('<root><child></root>')
+        expect(page.locator('#status')).to_contain_text('Invalid XML')
+        expect(page.locator('#status')).to_have_class('status error')
+        expect(page.locator('#copy')).to_be_disabled()
+        page.locator('#field-input').fill('<!DOCTYPE root><root/>')
+        expect(page.locator('#status')).to_contain_text('DTD and entity declarations are not allowed')
+        expect(page.locator('#status')).to_have_class('status error')
+        page.locator('#field-input').fill('<root/>')
+        expect(page.locator('#status')).to_have_class('status success')
         page.locator('.back').click()
         page.locator('[data-tool="password"]').click()
         page.locator('#run').click()
@@ -351,6 +374,7 @@ try:
         with page.expect_download() as download:
             page.locator('#download').click()
         assert download.value.suggested_filename == 'converted.csv'
+        assert download.value.path().read_bytes() == b'"name"\r\n"Bob"'
         page.locator('#field-input').fill('[{"name":"queued"}]')
         page.locator('.back').click()
         page.locator('[data-tool="hmac"]').click()

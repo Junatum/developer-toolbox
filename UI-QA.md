@@ -71,6 +71,8 @@ npm run dev
 
 ## 브라우저 스모크 테스트
 
+아이콘 외형·여백과 세부 디자인은 시각 QA로 확인합니다. 자동 테스트는 사용자 동작, 실제 렌더링의 넘침·정렬, 변환 결과 및 다운로드 파일 내용을 검증합니다. 패키지 버전 기대값은 메타데이터에서 읽습니다.
+
 별도 Python Playwright가 설치된 QA 환경에서만 `python tests/browser_smoke.py`를 실행합니다. Python Playwright와 브라우저는 앱 의존성, npm 설치 또는 앱 패키지에 포함되지 않습니다. 기존 Playwright 브라우저를 사용하며 설치 작업은 자동 실행하지 않습니다. `BROWSER=webkit`으로 WebKit을 선택하거나 `BROWSER_EXECUTABLE`로 설치된 Chromium 경로를 지정할 수 있습니다. 스모크 테스트는 워커 실행·타임아웃·XML DTD 차단·텍스트 안전 출력·페이지 이동 시 비밀 키 초기화도 확인합니다. 보안 검증 기준은 [보안 QA](SECURITY-QA.md)를 참고합니다.
 
 ## 설치 환경 확인

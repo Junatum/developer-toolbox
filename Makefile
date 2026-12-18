@@ -3,7 +3,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=smartsafehub-app-developer-toolbox
 PKG_VERSION:=1.1.0
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 PKG_LICENSE:=GPL-3.0-or-later
 PKG_LICENSE_FILES:=source/LICENSES/GPL-3.0-or-later.txt source/LICENSES/THIRD_PARTY_NOTICES.md
 PKG_MAINTAINER:=SmartSafeHub Contributors

@@ -3,17 +3,27 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 import {tools} from '../src/tools.js';
-import {filters,categories,visibleTools,filterCounts,outputFile,createLiveRun} from '../src/ui.js';
+import {categories,visibleTools,filterCounts,outputFile,createLiveRun} from '../src/ui.js';
 import {runTool} from '../src/execute.js';
 const tool=id=>tools.find(x=>x.id===id);
 const ids=list=>list.map(x=>x.id);
 const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
-test('all 33 tools remain discoverable by category with accurate counts',()=>{
- assert.deepEqual(categories.map(k=>filterCounts(tools,[],[])[k]),[8,6,6,8,5]);
- assert.equal(visibleTools(tools,'all','').length,33);
- assert.equal(filters.length,8);
- assert.deepEqual(ids(visibleTools(tools,'favorites','',['qr','json-format'])),['json-format','qr']);
- assert.deepEqual(ids(visibleTools(tools,'recent','',[],['qr','json-format'])),['qr','json-format']);
+test('category counts, favorites and recent order reflect the available tools',()=>{
+ const favorites=['qr','json-format','not-installed'],recent=['qr','json-format','missing'];
+ const counts=filterCounts(tools,favorites,recent);
+ const groups=categories.flatMap(category=>{
+  const selected=visibleTools(tools,category,'');
+  assert.ok(selected.every(t=>t.category===category));
+  assert.equal(counts[category],selected.length);
+  return ids(selected);
+ });
+ assert.deepEqual(groups.sort(),ids(tools).sort());
+ assert.equal(new Set(groups).size,tools.length);
+ assert.equal(counts.all,tools.length);
+ assert.equal(counts.favorites,2);
+ assert.equal(counts.recent,2);
+ assert.deepEqual(ids(visibleTools(tools,'favorites','',favorites)),['json-format','qr']);
+ assert.deepEqual(ids(visibleTools(tools,'recent','',[],recent)),['qr','json-format']);
  assert.deepEqual(visibleTools(tools,'favorites','',[]),[]);
 });
 test('search accepts multilingual, normalized, multiple tokens and aliases',()=>{
@@ -23,7 +33,7 @@ test('search accepts multilingual, normalized, multiple tokens and aliases',()=>
  assert.ok(ids(visibleTools(tools,'all','タイムゾーン')).includes('timezone'));
  assert.deepEqual(ids(visibleTools(tools,'format','qr')),[]);
  assert.deepEqual(ids(visibleTools(tools,'favorites','json',['qr'])),[]);
- assert.equal(visibleTools(tools,'all','     ').length,33);
+ assert.deepEqual(visibleTools(tools,'all','     '),tools);
 });
 test('download format follows current tool and direction',()=>{
  assert.deepEqual(outputFile(tool('qr'),{}),{name:'qr.svg',type:'image/svg+xml'});
