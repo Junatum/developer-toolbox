@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "license": "GPL-3.0-or-later",
+  "runtimeDependencies": [],
+  "payloadFiles": [
+    "LICENSES/GPL-3.0-or-later.txt",
+    "LICENSES/THIRD_PARTY_NOTICES.md",
+    "index.html",
+    "legal.html",
+    "src/app.js",
+    "src/core.js",
+    "src/diagnostics.js",
+    "src/execute.js",
+    "src/i18n.js",
+    "src/icon.svg",
+    "src/limits.js",
+    "src/qr.js",
+    "src/style.css",
+    "src/theme.js",
+    "src/tool-worker.js",
+    "src/tools.js",
+    "src/ui.js",
+    "src/ux.js"
+  ],
+  "licenseSHA256": {
+    "LICENSES/GPL-3.0-or-later.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "LICENSES/THIRD_PARTY_NOTICES.md": "b20ec45fba216442498b0355b43a6f9c90aa9749c4c4c72c3ec3d0edd335c9ae"
+  },
+  "sourceFiles": [
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "CHANGELOG.md",
+    "LICENSES/GPL-3.0-or-later.txt",
+    "LICENSES/THIRD_PARTY_NOTICES.md",
+    "Makefile",
+    "README.md",
+    "SECURITY-QA.md",
+    "UI-QA.md",
+    "icon.png",
+    "index.html",
+    "legal.html",
+    "license-policy.json",
+    "package-lock.json",
+    "package.json",
+    "scripts/license.mjs",
+    "scripts/package.mjs",
+    "scripts/serve.mjs",
+    "src/app.js",
+    "src/core.js",
+    "src/diagnostics.js",
+    "src/execute.js",
+    "src/i18n.js",
+    "src/icon.svg",
+    "src/limits.js",
+    "src/qr.js",
+    "src/style.css",
+    "src/theme.js",
+    "src/tool-worker.js",
+    "src/tools.js",
+    "src/ui.js",
+    "src/ux.js",
+    "tests/browser_smoke.py",
+    "tests/core.test.js",
+    "tests/live-app.test.js",
+    "tests/package.test.js",
+    "tests/security.test.js",
+    "tests/server.test.js",
+    "tests/ui.test.js",
+    "tests/ux.test.js"
+  ],
+  "licenseFiles": {
+    "LICENSES/GPL-3.0-or-later.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "LICENSES/THIRD_PARTY_NOTICES.md": "b20ec45fba216442498b0355b43a6f9c90aa9749c4c4c72c3ec3d0edd335c9ae"
+  },
+  "licenseNotices": {
+    "LICENSES/GPL-3.0-or-later.txt": {
+      "spdx_id": "GPL-3.0-or-later",
+      "copyright_notice": "Copyright (c) SmartSafeHub Contributors",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "LICENSES/THIRD_PARTY_NOTICES.md": {
+      "spdx_id": "GPL-3.0-or-later",
+      "copyright_notice": "Copyright (c) SmartSafeHub Contributors",
+      "sha256": "b20ec45fba216442498b0355b43a6f9c90aa9749c4c4c72c3ec3d0edd335c9ae"
+    }
+  },
+  "legalUnresolved": []
+}

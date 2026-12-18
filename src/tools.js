@@ -1,0 +1,49 @@
+import * as c from './core.js';
+import {parseJSON} from './diagnostics.js';
+import {checkJsonDepth} from './limits.js';
+import {qrMatrix,qrSvg} from './qr.js';
+const field=(id,type='text',value='',options)=>({id,type,value,options});
+const input=(value='')=>field('input','area',value);
+const select=(id,values,value=values[0])=>field(id,'select',value,values);
+const number=(id,value)=>field(id,'number',String(value));
+const text=(id,value='')=>field(id,'text',value);
+const tool=(id,category,names,description,fields,run,extra={})=>({id,category,names,description,fields,run,...extra});
+const alg=()=>select('algorithm',['SHA-256','SHA-384','SHA-512']);
+const names=(en,ko,ja)=>[en,ko,ja];
+const jsonExample='{"name":"SmartSafeHub","local":true,"features":["privacy","offline"]}';
+const units=['B','KB','MB','GB','TB','KiB','MiB','GiB','TiB'];
+export const tools=[
+tool('json-format','format',names('JSON Formatter','JSON 포맷터','JSON 整形'),names('Format JSON without changing number tokens.','숫자 원문을 유지하며 JSON 정렬','数値を保持して JSON を整形'),[input(jsonExample),select('indent',['2','4','8'])],v=>c.jsonLexFormat(v.input,+v.indent)),
+tool('json-minify','format',names('JSON Minifier','JSON 압축','JSON 圧縮'),names('Remove insignificant whitespace.','불필요한 공백 제거','不要な空白を削除'),[input(jsonExample)],v=>c.jsonLexFormat(v.input,0)),
+tool('json-validate','format',names('JSON Validator','JSON 검증','JSON 検証'),names('Check JSON syntax.','JSON 문법 검증','JSON 構文を検証'),[input(jsonExample)],v=>{parseJSON(v.input);return {valid:true};}),
+tool('json-tree','format',names('JSON Tree Viewer','JSON 트리 뷰어','JSON ツリービューア'),names('Explore objects and arrays.','객체 및 배열 탐색','オブジェクトと配列を探索'),[input(jsonExample)],v=>{checkJsonDepth(v.input);return parseJSON(v.input);},{kind:'tree'}),
+tool('xml-format','format',names('XML Formatter','XML 포맷터','XML 整形'),names('Conservative XML formatting; DTD disabled.','보수적 XML 정렬 · DTD 금지','保守的な XML 整形・DTD 禁止'),[input('<root><item id="1"/><item>text</item></root>'),select('indent',['2','4'])],v=>c.xmlFormat(v.input,+v.indent)),
+tool('xml-validate','format',names('XML Validator','XML 검증','XML 検証'),names('Validate XML syntax without DTD.','DTD 없이 XML 문법 검증','DTD なしで XML 構文を検証'),[input('<root/>')],v=>{c.parseXML(v.input);return {valid:true};}),
+tool('regex','format',names('Regex Tester','정규식 테스트','正規表現テスター'),names('Find matches in a time-limited worker.','시간 제한 워커로 정규식 검색','時間制限付きワーカーで検索'),[input('hello 123\nworld 456'),text('pattern','\\d+'),text('flags','g')],null,{kind:'regex'}),
+tool('diff','format',names('Text Diff','텍스트 비교','テキスト差分'),names('Compare lines in two texts.','두 텍스트의 줄 단위 비교','2 つのテキストを行単位で比較'),[input('first\nsecond'),field('second','area','first\nthird')],v=>c.textDiff(v.input,v.second),{kind:'diff'}),
+tool('base64','encode',names('Base64','Base64 변환','Base64 変換'),names('UTF-8 Base64 and Base64URL.','UTF-8 Base64 및 Base64URL','UTF-8 Base64 と Base64URL'),[input('안녕하세요'),select('mode',['encode','decode']),select('variant',['Base64','Base64URL'])],v=>c.base64(v.input,v.mode==='decode',v.variant==='Base64URL')),
+tool('url','encode',names('URL Encoder','URL 인코딩','URL エンコード'),names('Encode or decode a URL component.','URL 구성 요소 인코딩·디코딩','URL コンポーネントを変換'),[input('hello world?'),select('mode',['encode','decode'])],v=>v.mode==='encode'?encodeURIComponent(v.input):decodeURIComponent(v.input)),
+tool('html','encode',names('HTML Entities','HTML 엔티티','HTML エンティティ'),names('Five basic entities and numeric references.','기본 5종 및 숫자 엔티티','基本 5 種と数値参照'),[input('<hello> & "world"'),select('mode',['encode','decode'])],v=>c.htmlEntities(v.input,v.mode==='decode')),
+tool('unicode','encode',names('Unicode Converter','유니코드 변환','Unicode 変換'),names('Convert text and Unicode code points.','텍스트와 유니코드 코드 포인트 변환','テキストとコードポイントを変換'),[input('한글 😀'),select('mode',['encode','decode'])],v=>c.unicode(v.input,v.mode==='decode')),
+tool('hex','encode',names('Hex / Binary','16진수 / 이진수','16 進数 / 2 進数'),names('Convert UTF-8 bytes to hex or binary.','UTF-8 바이트 변환','UTF-8 バイトを変換'),[input('Hello'),select('mode',['text-hex','hex-text','text-bin','bin-text'])],v=>c.bytesConvert(v.input,v.mode)),
+tool('jwt','encode',names('JWT Decoder','JWT 디코더','JWT デコーダー'),names('Decode only; signatures are NOT verified.','디코딩만 지원 · 서명 검증 안 함','デコードのみ・署名未検証'),[input('')],v=>c.jwt(v.input),{warning:'jwtWarning'}),
+tool('uuid','generate',names('UUID Generator','UUID 생성기','UUID 生成'),names('Generate random UUID v4.','난수 기반 UUID v4 생성','ランダム UUID v4 を生成'),[number('count',5)],v=>{const n=+v.count;if(!Number.isInteger(n)||n<1||n>100)throw Error('Count 1–100');return Array.from({length:n},c.uuid).join('\n');}),
+tool('password','generate',names('Password Generator','비밀번호 생성기','パスワード生成'),names('Use cryptographically secure randomness.','암호학적 안전 난수 사용','暗号学的に安全な乱数を使用'),[number('length',20),field('upper','checkbox',true),field('lower','checkbox',true),field('digits','checkbox',true),field('symbols','checkbox',true)],v=>c.password(v.length,[v.upper&&'ABCDEFGHIJKLMNOPQRSTUVWXYZ',v.lower&&'abcdefghijklmnopqrstuvwxyz',v.digits&&'0123456789',v.symbols&&'!@#$%^&*_-+=?']),{sensitive:true}),
+tool('hash','generate',names('Hash Generator','해시 생성기','ハッシュ生成'),names('SHA-256 / 384 / 512 for text and files.','텍스트 및 파일 SHA 해시','テキスト・ファイルの SHA ハッシュ'),[select('mode',['textMode','fileMode']),alg(),{...input('hello'),whenMode:'textMode'}],v=>v.mode==='fileMode'?c.digestFile(v.file,v.algorithm):c.digest(v.input,v.algorithm),{secure:true}),
+tool('hmac','generate',names('HMAC Generator','HMAC 생성기','HMAC 生成'),names('Generate a keyed SHA authentication code.','키 기반 SHA 인증 코드 생성','鍵付き SHA 認証コード生成'),[input('hello'),field('key','password',''),alg()],v=>c.hmac(v.input,v.key,v.algorithm),{secure:true,sensitive:true}),
+tool('qr','generate',names('QR Code Generator','QR 코드 생성기','QR コード生成'),names('Local QR, byte mode v1–5, SVG / PNG.','로컬 QR · 바이트 모드 v1–5 · SVG / PNG','ローカル QR・バイトモード v1–5・SVG / PNG'),[input('https://www.smartsafehub.com')],v=>qrSvg(qrMatrix(v.input)),{kind:'qr',warning:'qrWarning'}),
+tool('random','generate',names('Random String','랜덤 문자열','ランダム文字列'),names('Secure random strings from your alphabet.','지정 문자 집합에서 안전한 난수 생성','指定文字集合から安全な乱数生成'),[number('length',32),text('alphabet','ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789')],v=>c.randomString(v.length,v.alphabet)),
+tool('timestamp','convert',names('Unix Timestamp','Unix 타임스탬프','Unix タイムスタンプ'),names('Convert epoch time and ISO 8601.','Epoch와 ISO 8601 변환','Epoch と ISO 8601 を変換'),[text('input','1700000000'),select('mode',['seconds','milliseconds','to-seconds','to-milliseconds'])],v=>c.timestamp(v.input,v.mode)),
+tool('timezone','convert',names('Timezone Converter','시간대 변환','タイムゾーン変換'),names('Convert an explicit instant to an IANA zone.','명시적 시각을 IANA 시간대로 변환','明示時刻を IANA タイムゾーンに変換'),[{...field('input','datetime-local','2026-12-17T12:00'),label:'sourceDateTime'}, {...text('offset','Z'),placeholder:'Z / +09:00'},text('zone','Asia/Seoul')],v=>c.timezoneFromLocal(v.input,v.offset,v.zone)),
+tool('date','convert',names('Date Calculator','날짜 계산기','日付計算'),names('Calendar-day difference or addition in UTC.','UTC 기준 날짜 차이·더하기','UTC 基準の日数差・加算'),[{...field('input','date','2026-12-17'),label:'startDate'},select('mode',['diff','add']),{...field('second','date','2027-01-01'),label:'endDate',whenMode:'diff'},{...number('days',7),whenMode:'add'}],v=>c.dateCalc(v.input,v.mode==='add'?v.days:v.second,v.mode)),
+tool('number','convert',names('Number Base','진법 변환','基数変換'),names('Exact integer conversion, bases 2–36.','2–36진수 정수 정확 변환','2–36 進数の正確な整数変換'),[text('input','255'),number('from',10),number('to',16)],v=>c.numberBase(v.input,v.from,v.to)),
+tool('color','convert',names('Color Converter','색상 변환','色変換'),names('HEX / RGB input to HEX, RGB and HSL.','HEX/RGB 입력을 HEX·RGB·HSL로 변환','HEX/RGB から HEX・RGB・HSL に変換'),[text('input','#37a583')],v=>c.color(v.input),{kind:'color'}),
+tool('size','convert',names('Data Size','데이터 크기 변환','データ容量変換'),names('Decimal and binary byte units.','십진 및 이진 바이트 단위','10 進・2 進バイト単位'),[text('input','1024'),select('from',units,'MiB'),select('to',units,'GiB')],v=>c.dataSize(v.input,v.from,v.to)),
+tool('cidr','convert',names('CIDR Calculator','CIDR 계산기','CIDR 計算'),names('IPv4 / IPv6 subnet ranges.','IPv4 / IPv6 서브넷 범위','IPv4 / IPv6 サブネット範囲'),[{...text('input','192.168.1.10/24'),label:'cidrInput',placeholder:'192.168.1.10/24'}],v=>c.cidr(v.input)),
+tool('csv','convert',names('CSV ↔ JSON','CSV ↔ JSON 변환','CSV ↔ JSON 変換'),names('Quoted CSV and JSON object arrays.','따옴표 CSV 및 JSON 객체 배열','引用符付き CSV と JSON オブジェクト配列'),[input('name,score\nAlice,10\nBob,20'),select('mode',['csv-json','json-csv'])],v=>c.csvJson(v.input,v.mode),{warning:'csvWarning'}),
+tool('case','text',names('Case Converter','대소문자 변환','大文字・小文字変換'),names('Upper, lower, title, camel, snake and more.','대소문자 및 변수명 형식 변환','大文字・小文字・変数名形式を変換'),[input('hello developer toolbox'),select('mode',['upper','lower','title','camel','pascal','snake','kebab'])],v=>c.caseConvert(v.input,v.mode)),
+tool('stats','text',names('Text Statistics','텍스트 통계','テキスト統計'),names('Count Unicode points, bytes, words and lines.','코드 포인트·바이트·단어·줄 계산','コードポイント・バイト・単語・行を計数'),[input('Hello\n안녕하세요')],v=>c.stats(v.input)),
+tool('unique','text',names('Duplicate Line Remover','중복 줄 제거','重複行削除'),names('Keep the first occurrence of each line.','각 줄의 첫 등장만 유지','各行の最初の出現を保持'),[input('apple\nbanana\napple')],v=>c.uniqueLines(v.input)),
+tool('sort','text',names('Line Sorter','줄 정렬','行ソート'),names('Deterministic Unicode code-unit sorting.','유니코드 코드 단위 정렬','Unicode コード単位でソート'),[input('banana\napple\ncherry'),select('mode',['asc','desc'])],v=>c.sortLines(v.input,v.mode)),
+tool('lorem','text',names('Lorem Ipsum Generator','더미 텍스트 생성기','ダミーテキスト生成'),names('Original placeholder paragraphs.','자체 작성 예시 문단 생성','独自のダミー段落を生成'),[number('count',3)],v=>c.lorem(v.count))
+];

@@ -1,0 +1,10 @@
+import {createServer} from 'node:http';
+import {readFile,lstat,realpath} from 'node:fs/promises';
+import {resolve, extname, sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=await realpath(fileURLToPath(new URL('../',import.meta.url)));
+const policy=JSON.parse(await readFile(new URL('../license-policy.json',import.meta.url),'utf8'));
+const allowed=new Set(policy.payloadFiles.map(p=>'/'+p));
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.md':'text/plain; charset=utf-8'};
+const server=createServer(async(req,res)=>{try{if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return;}const url=new URL(req.url,'http://localhost');let p=decodeURIComponent(url.pathname);p=p.replace(/^\/developer-toolbox(?=\/|$)/,'')||'/';if(p==='/')p='/index.html';if(!allowed.has(p)){res.writeHead(404).end();return;}const file=resolve(root,'.'+p);if(!file.startsWith(resolve(root)+sep))throw Error();if(!(await lstat(file)).isFile()||await realpath(file)!==file)throw Error();const body=await readFile(file);res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','X-Content-Type-Options':'nosniff','Cache-Control':'no-store','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'none'; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"}).end(req.method==='HEAD'?undefined:body);}catch{res.writeHead(404).end();}});
+const port=Number(process.env.PORT||5173);server.listen(port,process.env.HOST||'127.0.0.1',()=>console.log(`Developer Toolbox: http://${process.env.HOST||'127.0.0.1'}:${port}/developer-toolbox/`));

@@ -1,0 +1,101 @@
+export const localeIds=['en','ko','ja'];
+const messages={
+ search:['Search tools…','도구 검색…','ツールを検索…'],all:['All tools','전체 도구','すべてのツール'],favorites:['Favorites','즐겨찾기','お気に入り'],recent:['Recently used','최근 사용','最近使ったツール'],format:['Format & validate','포맷 및 검증','整形・検証'],encode:['Encode & decode','인코딩 및 디코딩','エンコード・デコード'],generate:['Generate & security','생성 및 보안','生成・セキュリティ'],convert:['Convert & calculate','변환 및 계산','変換・計算'],text:['Text tools','텍스트 도구','テキストツール'],headline:['Everyday tools for developers','개발자를 위한 일상 도구','開発者のための日常ツール'],local:['Processed in your browser. Input is never saved by this app.','브라우저에서 처리합니다. 입력 데이터는 앱에 저장하지 않습니다.','ブラウザー内で処理し、入力データはアプリに保存しません。'],official:['by SmartSafeHub','by SmartSafeHub','by SmartSafeHub'],back:['All tools','전체 도구','ツール一覧'],run:['Run','실행','実行'],generateButton:['Generate','생성','生成'],clear:['Clear','지우기','クリア'],example:['Example','예제','サンプル'],copy:['Copy','복사','コピー'],copied:['Copied','복사됨','コピーしました'],copyFailed:['Select the output and copy manually.','출력을 선택하여 직접 복사해주세요.','出力を選択して手動でコピーしてください。'],download:['Download','다운로드','ダウンロード'],output:['Output','출력','出力'],input:['Input','입력','入力'],second:['Second input / value','두 번째 입력 / 값','2 番目の入力・値'],mode:['Mode','방식','モード'],indent:['Indentation','들여쓰기','インデント'],variant:['Variant','형식','形式'],pattern:['Pattern','패턴','パターン'],flags:['Flags','플래그','フラグ'],count:['Count','개수','個数'],length:['Length','길이','長さ'],upper:['Uppercase','대문자','大文字'],lower:['Lowercase','소문자','小文字'],digits:['Digits','숫자','数字'],symbols:['Symbols','특수문자','記号'],algorithm:['Algorithm','알고리즘','アルゴリズム'],key:['Secret key','비밀 키','秘密鍵'],alphabet:['Alphabet','문자 집합','文字集合'],zone:['IANA time zone','IANA 시간대','IANA タイムゾーン'],from:['From','원본 단위','変換元'],to:['To','대상 단위','変換先'],empty:['Run the tool to see the result.','도구를 실행하면 결과가 표시됩니다.','実行すると結果が表示されます。'],noTools:['No matching tools.','일치하는 도구가 없습니다.','一致するツールがありません。'],done:['Completed','완료','完了'],invalid:['Invalid input','입력 오류','入力エラー'],working:['Working…','처리 중…','処理中…'],updating:['Updating…','결과 갱신 중…','結果を更新中…'],liveDone:['Completed · Auto update','완료 · 자동 갱신','完了・自動更新'],secure:['This tool requires HTTPS or localhost. No insecure crypto fallback is used.','이 도구는 HTTPS 또는 localhost에서 사용할 수 있습니다. 안전하지 않은 대체 암호화는 사용하지 않습니다.','HTTPS または localhost が必要です。安全でない暗号処理への代替は行いません。'],jwtWarning:['Decoded claims are untrusted. This tool does not verify signatures or authenticity.','디코딩 결과는 신뢰할 수 없는 정보입니다. 서명이나 진위 여부를 검증하지 않습니다.','デコード結果は信頼できません。署名や真正性は検証しません。'],qrWarning:['ECC L, up to 106 ASCII bytes or 105 UTF-8 bytes. Do not use for critical or payment workflows without scanning first.','오류 정정 L, 최대 ASCII 106바이트 또는 UTF-8 105바이트. 중요한 용도는 실제 스캔 후 사용하세요.','誤り訂正 L、最大 ASCII 106 または UTF-8 105 バイト。重要な用途では事前に読み取って確認してください。'],csvWarning:['CSV values are preserved as text. When opening untrusted CSV in spreadsheets, beware of formula injection.','CSV 값은 문자열로 유지됩니다. 신뢰할 수 없는 CSV를 스프레드시트에서 열 때 수식 삽입에 주의하세요.','CSV の値は文字列として保持します。信頼できない CSV を表計算で開く際は数式インジェクションに注意してください。'],license:['Licenses','라이선스','ライセンス'],theme:['Dark mode','다크 모드','ダークモード'],language:['Language','언어','言語'],star:['Toggle favorite','즐겨찾기 변경','お気に入り切替'],toolCount:['tools','개 도구','ツール'],limit:['Input is too large (limit 1 MiB per field).','입력이 너무 큽니다 (필드당 최대 1 MiB).','入力が大きすぎます（各欄 1 MiB まで）。'],timeout:['Regular expression exceeded the 1-second time limit.','정규식 실행 시간이 1초를 초과했습니다.','正規表現が 1 秒の制限を超えました。'],regexError:['Regex worker failed.','정규식 워커 오류입니다.','正規表現ワーカーエラー。'],treeLimit:['Tree display limited to 2,000 nodes / depth 40. Full output remains available.','트리 표시 최대 2,000개 노드 / 깊이 40. 전체 출력은 복사할 수 있습니다.','ツリー表示は 2,000 ノード・深さ 40 まで。全出力は利用できます。'],encode:['Encode','인코딩','エンコード'],decode:['Decode','디코딩','デコード'],asc:['Ascending','오름차순','昇順'],desc:['Descending','내림차순','降順'],diff:['Difference (days)','차이 (일)','差（日）'],add:['Add days','일수 더하기','日数加算'],seconds:['Epoch seconds → ISO','Epoch 초 → ISO','Epoch 秒 → ISO'],milliseconds:['Epoch ms → ISO','Epoch 밀리초 → ISO','Epoch ミリ秒 → ISO'],'to-seconds':['ISO → epoch seconds','ISO → Epoch 초','ISO → Epoch 秒'],'to-milliseconds':['ISO → epoch ms','ISO → Epoch 밀리초','ISO → Epoch ミリ秒'],title:['Title case','단어 첫 글자 대문자','タイトルケース'],camel:['camelCase','camelCase','camelCase'],pascal:['PascalCase','PascalCase','PascalCase'],snake:['snake_case','snake_case','snake_case'],kebab:['kebab-case','kebab-case','kebab-case'],'csv-json':['CSV → JSON','CSV → JSON','CSV → JSON'],'json-csv':['JSON → CSV','JSON → CSV','JSON → CSV'],'text-hex':['Text → Hex','텍스트 → Hex','テキスト → Hex'],'hex-text':['Hex → Text','Hex → 텍스트','Hex → テキスト'],'text-bin':['Text → Binary','텍스트 → 이진수','テキスト → 2 進数'],'bin-text':['Binary → Text','이진수 → 텍스트','2 進数 → テキスト']};
+Object.assign(messages,{
+ httpWarning:['HTTP does not protect the app against network tampering. Use trusted HTTPS for sensitive data.','HTTP는 네트워크 변조를 방지하지 못합니다. 민감한 데이터는 신뢰할 수 있는 HTTPS에서 처리하세요.','HTTP は通信の改ざんを防げません。機密データには信頼できる HTTPS を使用してください。'],workerError:['Tool worker failed.','도구 워커 오류입니다.','ツールワーカーエラー。'],toolTimeout:['Tool exceeded the 5-second time limit.','도구 실행 시간이 5초를 초과했습니다.','ツールが 5 秒の制限を超えました。'],
+ categories:['Categories','카테고리','カテゴリー'],quick:['Library','도구 모음','ライブラリー'],clearSearch:['Clear search','검색 지우기','検索をクリア'],resetFilters:['Show all tools','전체 도구 보기','すべてのツールを表示'],noFavorites:['Star a tool to keep it here.','도구에 별표를 눌러 즐겨찾기에 추가하세요.','星を押すとお気に入りに追加できます。'],noRecent:['Opened tools will appear here.','사용한 도구가 여기에 표시됩니다.','開いたツールがここに表示されます。'],localShort:['Local processing','로컬 처리','ローカル処理'],options:['Options','옵션','オプション'],viewResult:['View result','결과 보기','結果を見る'],ready:['Ready','준비됨','準備完了'],lightTheme:['Switch to light mode','일반 모드로 전환','ライトモードに切替'],darkTheme:['Switch to dark mode','다크 모드로 전환','ダークモードに切替'],keyboardRun:['Ctrl / ⌘ + Enter','Ctrl / ⌘ + Enter','Ctrl / ⌘ + Enter'],outputLimit:['Output limit exceeded','출력 크기 제한 초과','出力サイズの上限を超えました'],addFavorite:['Add to favorites','즐겨찾기에 추가','お気に入りに追加'],removeFavorite:['Remove from favorites','즐겨찾기에서 제거','お気に入りから削除'],skip:['Skip to content','본문으로 이동','本文へ移動'],showSecret:['Show secret','비밀 키 표시','秘密鍵を表示'],hideSecret:['Hide secret','비밀 키 숨기기','秘密鍵を隠す']
+});
+Object.assign(messages,{
+ close:['Close','닫기','閉じる'],
+ gplNotice:['GPL-3.0-or-later. You may redistribute and modify this program under the GNU GPL version 3 or any later version. No warranty is provided.','GPL-3.0-or-later. 이 앱은 GNU GPL 버전 3 또는 이후 버전의 조건에 따라 재배포 및 수정할 수 있습니다. 어떠한 보증도 제공되지 않습니다.','GPL-3.0-or-later. このアプリは GNU GPL バージョン 3 またはそれ以降の条件で再配布・改変できます。保証はありません。'],
+ gplFull:['GNU GPL v3 — full text','GNU GPL v3 전문','GNU GPL v3 全文'],
+ thirdParty:['Third-party notices','서드파티 라이선스 고지','サードパーティライセンス'],
+ thirdPartyNotice:['No third-party runtime packages, fonts, WASM or external datasets are bundled in this source version. Browser APIs and system fonts are provided by your browser and OS.','현재 소스에는 서드파티 런타임 패키지, 글꼴, WASM 및 외부 데이터세트가 포함되어 있지 않습니다. 브라우저 API와 시스템 글꼴은 브라우저 및 운영체제에서 제공됩니다.','このソースにはサードパーティのランタイムパッケージ、フォント、WASM、外部データセットは同梱されていません。ブラウザー API とシステムフォントはブラウザーと OS が提供します。'],
+ dependencyNotes:['Dependency and source notes','의존성 및 소스 고지','依存関係・ソースの詳細'],
+ sourceArchive:['Corresponding source (installed release)','대응 소스 다운로드 (설치 버전)','対応ソース（インストール版）']
+});
+Object.assign(messages,{
+ currentTimestamp:['Current timestamp','현재 타임스탬프','現在のタイムスタンプ'],
+ browserClock:['Browser clock · updates every second','브라우저 시계 기준 · 1초마다 갱신','ブラウザーの時計基準・1秒ごとに更新'],
+ useNow:['Use now','현재값 사용','現在値を使用'],
+ epochSeconds:['Epoch (s)','Epoch (초)','Epoch (秒)'],
+ epochMilliseconds:['Epoch (ms)','Epoch (밀리초)','Epoch (ミリ秒)'],
+ utcDateTime:['UTC / ISO 8601','UTC / ISO 8601','UTC / ISO 8601'],
+ sourceDateTime:['Source date & time','원본 날짜 및 시간','変換元の日時'],
+ offset:['Source UTC offset','원본 UTC 오프셋','変換元の UTC オフセット'],
+ startDate:['Start date','시작 날짜','開始日'],
+ endDate:['End date','종료 날짜','終了日'],
+ days:['Days (±)','일수 (±)','日数 (±)'],
+ cidrInput:['Address / prefix','주소 / 프리픽스','アドレス / プレフィックス'],
+ colorPicker:['Choose a color','색상 선택','色を選択'],
+ colorPalette:['Tints & shades','밝기별 색상 팔레트','明暗カラーパレット'],
+ paletteHint:['The outlined swatch is the base color. Select a swatch to use it.','테두리가 표시된 색이 기준 색상입니다. 색상을 누르면 해당 값으로 변환합니다.','枠付きの色が基準色です。色を押すとその値で変換します。'],
+ lighterColor:['Lighter color','밝은 색','明るい色'],
+ baseColor:['Base color','기준 색상','基準色'],
+ darkerColor:['Darker color','어두운 색','暗い色']
+});
+Object.assign(messages,{
+ paste:['Paste','붙여넣기','貼り付け'],
+ pasteFailed:['Clipboard unavailable. Paste with your keyboard (Ctrl/⌘+V).','클립보드를 읽을 수 없습니다. Ctrl/⌘+V로 직접 붙여넣어 주세요.','クリップボードを読み取れません。Ctrl/⌘+V で貼り付けてください。'],
+ openFile:['Open file','파일 열기','ファイルを開く'],
+ textFileFailed:['Use a UTF-8 text file of up to 1 MiB.','1 MiB 이하의 UTF-8 텍스트 파일을 선택해주세요.','1 MiB 以下の UTF-8 テキストファイルを選択してください。'],
+ oneFile:['Select one file at a time.','파일은 한 번에 하나만 선택해주세요.','ファイルは一度に1つ選択してください。'],
+ reverseResult:['Reverse conversion','결과로 역변환','結果を逆変換'],
+ rawResult:['Raw result','원본 결과','元の結果'],
+ networkAddress:['Network address','네트워크 주소','ネットワークアドレス'],
+ firstAddress:['First address','첫 주소','最初のアドレス'],
+ lastAddress:['Last address','마지막 주소','最後のアドレス'],
+ broadcastAddress:['Broadcast address','브로드캐스트 주소','ブロードキャストアドレス'],
+ addressCount:['Total addresses','전체 주소 수','総アドレス数'],
+ netmask:['Subnet mask','서브넷 마스크','サブネットマスク'],
+ usableHosts:['Usable hosts','사용 가능한 호스트 수','利用可能ホスト数'],
+ firstHost:['First host','첫 호스트','最初のホスト'],
+ lastHost:['Last host','마지막 호스트','最後のホスト'],
+ codePoints:['Unicode code points','유니코드 코드 포인트','Unicode コードポイント'],
+ utf16Units:['UTF-16 code units','UTF-16 코드 단위','UTF-16 コード単位'],
+ utf8Bytes:['UTF-8 bytes','UTF-8 바이트','UTF-8 バイト'],
+ words:['Words','단어 수','単語数'],
+ lines:['Lines','줄 수','行数'],
+ validResult:['Valid','유효 여부','有効性'],
+ jwtHeader:['Header','헤더','ヘッダー'],
+ jwtPayload:['Payload','페이로드','ペイロード'],
+ jwtSignature:['Signature','서명','署名'],
+ jwtVerified:['Signature verified','서명 검증 여부','署名検証済み'],
+ goToError:['Go to error','오류 위치로 이동','エラー位置へ'],
+ lineAt:['Line','줄','行'],
+ columnAt:['Column','열','列'],
+ matchCount:['Matches','일치 항목','一致件数'],
+ matchLimit:['Up to 1,000 matches','최대 1,000개 일치','最大1,000件'],
+ matchIndex:['Index','인덱스','インデックス'],
+ matchPreview:['Text with matches highlighted','일치 문자열 강조 표시','一致箇所を強調したテキスト'],
+ emptyMatch:['Zero-length match','길이 0 일치','長さ0の一致'],
+ captureGroup:['Group','그룹','グループ'],
+ notMatched:['Not matched','일치하지 않음','一致なし'],
+ groupLimit:['First 100 groups shown. Full result is available below.','처음 100개 그룹을 표시합니다. 전체 결과는 아래에서 확인할 수 있습니다.','最初の100グループを表示します。全結果は下から確認できます。'],
+ copyPalette:['Copy colors','색상 복사','色をコピー'],
+ colorHarmony:['Color harmony','색상 조합','配色'],
+ complementary:['Complementary','보색','補色'],
+ analogous:['Analogous','유사색','類似色'],
+ triadic:['Triadic','삼각 배색','三色配色'],
+ selectColor:['Use color','색상 적용','色を使用'],
+ contrast:['Text contrast (WCAG)','글자 대비 (WCAG)','文字コントラスト (WCAG)'],
+ foreground:['Text color','글자색','文字色'],
+ blackText:['Black text','검은 글자','黒文字'],
+ whiteText:['White text','흰 글자','白文字'],
+ customText:['Selected text color','선택한 글자색','選択した文字色'],
+ normalAA:['Normal AA','일반 AA','通常 AA'],
+ normalAAA:['Normal AAA','일반 AAA','通常 AAA'],
+ largeAA:['Large AA','큰 글자 AA','大文字 AA'],
+ largeAAA:['Large AAA','큰 글자 AAA','大文字 AAA'],
+ pass:['Pass','통과','合格'],
+ fail:['Fail','미달','不合格'],
+ quickSwitch:['Switch tool','빠른 도구 전환','ツール切替'],
+ textMode:['Text','텍스트','テキスト'],
+ fileMode:['File','파일','ファイル'],
+ hashFile:['Select or drop a file','파일 선택 또는 드래그','ファイル選択・ドロップ'],
+ hashFileLimit:['File limit: 32 MiB (local only)','최대 32 MiB · 로컬 처리','最大32 MiB・ローカル処理']
+});
+// Category and mode labels are distinct even when the keys coincide.
+const categories={encode:['Encode & decode','인코딩 및 디코딩','エンコード・デコード'],text:messages.text};
+export const tr=(key,lang=0)=>(messages[key]||[key,key,key])[lang]??key;
+export const cat=(key,lang=0)=>(categories[key]||messages[key]||[key,key,key])[lang];

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Developer Toolbox — Utility Grid</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#253e56"/>
+      <stop offset="1" stop-color="#142333"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="29" fill="url(#bg)"/>
+  <rect x="8" y="8" width="112" height="112" rx="25" fill="none" stroke="#ffffff" stroke-opacity=".12"/>
+  <g id="format">
+    <rect x="23" y="23" width="37" height="37" rx="10" fill="#6ca9e4" fill-opacity=".14" stroke="#6ca9e4" stroke-opacity=".4"/>
+    <path d="M37 32q-5 0-5 5v2q0 3-3 3 3 0 3 3v2q0 5 5 5M46 32q5 0 5 5v2q0 3 3 3-3 0-3 3v2q0 5-5 5" fill="none" stroke="#8fc5fa" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g id="convert">
+    <rect x="68" y="23" width="37" height="37" rx="10" fill="#75d9b9" fill-opacity=".14" stroke="#75d9b9" stroke-opacity=".4"/>
+    <path d="M76 37h21l-6-6M97 47H76l6 6" fill="none" stroke="#8ee6c7" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="security">
+    <rect x="23" y="68" width="37" height="37" rx="10" fill="#b0a0e9" fill-opacity=".14" stroke="#b0a0e9" stroke-opacity=".4"/>
+    <path d="M39 76l-5 21m15-21-5 21M31 83h22m-24 8h22" fill="none" stroke="#c6b8ff" stroke-width="2.7" stroke-linecap="round"/>
+  </g>
+  <g id="calculate">
+    <rect x="68" y="68" width="37" height="37" rx="10" fill="#efc47f" fill-opacity=".14" stroke="#efc47f" stroke-opacity=".4"/>
+    <path d="M86 77v18m-9-9h18" fill="none" stroke="#f7d69c" stroke-width="3.4" stroke-linecap="round"/>
+  </g>
+</svg>

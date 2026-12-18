@@ -1,0 +1,16 @@
+{
+  "name": "developer-toolbox",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=24, <25"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.js",
+    "license:check": "node scripts/license.mjs",
+    "package:check": "node --test tests/package.test.js"
+  }
+}
